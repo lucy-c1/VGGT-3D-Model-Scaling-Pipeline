@@ -21,6 +21,7 @@ from vggt.utils.pose_enc import pose_encoding_to_extri_intri
 
 # ----------------------------------------------------------------------------------------------------
 
+# AI generated
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("image_dir")
@@ -30,6 +31,7 @@ def parse_args():
     p.add_argument("--max_points", type=int, default=300_000)
     return p.parse_args()
 
+# Wrote ourselves
 def pick_device() -> torch.device:
     if torch.cuda.is_available():
         return torch.device('cuda')
@@ -37,7 +39,7 @@ def pick_device() -> torch.device:
         return torch.device('mps') # Mac Silicon GPU
     return torch.device('cpu') 
 
-
+# Wrote ourselves
 def load_model(device):
     """First call downloads ~5 GB of weights to ~/.cache/huggingface."""
     model = VGGT.from_pretrained("facebook/VGGT-1B") # build network + load trained weights
@@ -45,7 +47,7 @@ def load_model(device):
     model.eval() # evaluation mode
     return model
 
-
+# AI generated
 def load_images(image_dir, device):
     jpgs = glob.glob(os.path.join(image_dir, "*.jpg")) # all .jpg files in the folder
     pngs = glob.glob(os.path.join(image_dir, "*.png")) # all .png files in the folder
@@ -61,6 +63,7 @@ def load_images(image_dir, device):
 
 # ----------------------------------------------------------------------------------------------------
 
+# Wrote ourselves
 def run_inference(model, images):
     """Run VGGT on a set of frames from one scene.
 
@@ -89,6 +92,7 @@ def run_inference(model, images):
 
 # ----------------------------------------------------------------------------------------------------
 
+# Wrote ourselves
 def get_cameras(pred, image_hw):
     """Decode VGGT's pose encoding into camera matrices and positions.
 
@@ -129,7 +133,7 @@ def get_cameras(pred, image_hw):
     centers = np.array(centers) # one center per frame
     return extrinsic, intrinsic, centers
 
-
+# Wrote ourselves
 def get_point_cloud(pred, images, extrinsic, intrinsic, conf_pct, max_points):
     """Unproject depth to 3D (usually cleaner than world_points), filter by confidence."""
     # apparently according to paper in the intro, point maps from depth map + camera params
@@ -157,7 +161,7 @@ def get_point_cloud(pred, images, extrinsic, intrinsic, conf_pct, max_points):
         
     return xyz, rgb
 
-
+# Wrote ourselves
 def add_camera_markers(xyz, rgb, centers):
     """Adds the camera positions to the point cloud as red points, so the path the filmer
     walked is visible.
@@ -169,6 +173,7 @@ def add_camera_markers(xyz, rgb, centers):
 
 # ----------------------------------------------------------------------------------------------------
 
+# AI generated
 def write_ply(path, xyz, rgb):
     """Saves the point cloud in a format 3D viewers can open."""
     rgb = (np.clip(rgb, 0, 1) * 255).astype(np.uint8)
@@ -182,6 +187,7 @@ def write_ply(path, xyz, rgb):
             f.write(f"{x:.5f} {y:.5f} {z:.5f} {r} {g} {b}\n")
 
 
+# AI generated
 def save_cameras(path, extrinsic, intrinsic, centers):
     """Saves camera data to a .npz file so later steps can reuse it without rerunning VGGT.
 
@@ -189,6 +195,7 @@ def save_cameras(path, extrinsic, intrinsic, centers):
     """
     np.savez(path, extrinsic=extrinsic, intrinsic=intrinsic, centers=centers)
 
+# AI generated
 # save information about the predicted 3D point for each pixel, confidence, and image matrices as .npz file
 def save_frames(path, prediction, images, extrinsic, intrinsic):
     depth = prediction["depth"].squeeze(0).float().cpu().numpy()      # (S, H, W, 1)
@@ -204,6 +211,7 @@ def save_frames(path, prediction, images, extrinsic, intrinsic):
 # ----------------------------------------------------------------------------------------------------
 
 def main():
+    # code starting here: wrote ourselves
     # setup
     args = parse_args()
     os.makedirs(args.out, exist_ok=True) # create the output folder
@@ -228,6 +236,8 @@ def main():
     # add red dots for where the cameras are
     xyz, rgb = add_camera_markers(xyz, rgb, centers)
 
+
+    # code starting here: AI generated
     # save on disk
     ply_path = os.path.join(args.out, "points.ply")
     cam_path = os.path.join(args.out, "cameras.npz")

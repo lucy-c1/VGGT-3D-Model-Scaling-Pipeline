@@ -53,6 +53,7 @@ PAIR_COLOR = [1.0, 0.6, 0.2] # measurements already added are drawn as orange li
 
 # ----------------------------------------------------------------------------------------------------
 
+# AI generated
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("out_dir", help="folder containing points.ply and cameras.npz from run_vggt.py")
@@ -88,6 +89,7 @@ def load_measurements(out_dir, kps):
     print(f"loaded {len(references.get_pairs())} measurements from {path}")
     return references
 
+# Wrote ourselves
 def scale_cameras(cams, scale):
     # scale camera data into meters
     extrinsic = cams["extrinsic"].copy() # (S, 3, 4)
@@ -96,12 +98,12 @@ def scale_cameras(cams, scale):
     intrinsic = cams["intrinsic"] # (S, 3, 3), intrinsics are in pixels, so they don't change
     return extrinsic, intrinsic, centers
 
-
+# Wrote ourselves
 def point_name(kp):
     # short name of a measured point: its keypoint number, or "own" for your own point
     return f"kp{kp}" if kp >= 0 else "own"
 
-
+# AI generated
 def save_scaled(out_dir, pcd, references):
     """Write everything out in meters, using the scale from the measured pairs.
 
@@ -132,7 +134,8 @@ def save_scaled(out_dir, pcd, references):
 
 class ScalePicker(CloudViewer):
     """The viewer from view_ply.py, plus a panel on the right for the picks and the distance."""
-
+    
+    # Wrote ourselves
     def __init__(self, out_dir, pcd, kps, references=None):
         super().__init__(pcd, kps, title="Scale the cloud")
         self.out_dir = out_dir
@@ -152,7 +155,8 @@ class ScalePicker(CloudViewer):
         self.build_panel()
         self.draw_measurements() # draws any loaded measurements (nothing for a fresh start)
         self.refresh()
-
+        
+    # Wrote ourselves
     # sync self.scale with self.references.get_scale()
     @property
     def scale(self):
@@ -161,6 +165,7 @@ class ScalePicker(CloudViewer):
 
     # ----------------------------------------------------------------------------------------------------
 
+    # Wrote ourselves
     def build_panel(self):
         em = self.add_side_panel() # empty self.panel on the right of the 3D view (see CloudViewer). em = font size
 
@@ -225,6 +230,8 @@ class ScalePicker(CloudViewer):
         self.undo_button.set_on_clicked(self.undo)
         self.panel.add_child(self.undo_button)
 
+    # started with writing ourselves but it became too many labels to track
+    # AI generated
     def refresh(self, status=""):
         # update the panel text to match the current picks and measurements
         pairs = self.references.get_pairs()
@@ -284,6 +291,7 @@ class ScalePicker(CloudViewer):
         
         self.redraw() # recompute layout and repaint (see CloudViewer)
 
+    # AI generated
     def draw_measurements(self):
         # draw every measurement as a numbered line between its 2 points. Called after one is added or
         # removed: it wipes the old lines and draws them all again, so the numbers always match the list
@@ -300,6 +308,7 @@ class ScalePicker(CloudViewer):
 
     # ----------------------------------------------------------------------------------------------------
 
+    # Wrote ourselves
     def add_pick(self, kp, cloud_i):
         # called by CloudViewer for every shift + left click
         # kp: keypoint number (-1 = none). cloud_i: cloud point index (None = none)
@@ -322,12 +331,14 @@ class ScalePicker(CloudViewer):
         self.picks.add(position, shown, kp) # kp is -1 if clicked on own point
         self.refresh()
 
+    # Wrote ourselves
     def undo(self):
         if not self.picks:
             return
         self.picks.remove_last()
         self.refresh()
 
+    # Wrote ourselves
     def add_measurement(self):
         # when the add measurement button is clicked
         real_dist = self.real_dist.double_value
@@ -349,6 +360,7 @@ class ScalePicker(CloudViewer):
         self.draw_measurements()
         self.refresh("Measurement added. Pick 2 more\npoints to add another, or Save.")
 
+    # Wrote ourselves
     def remove_measurement(self):
         # when the remove button is clicked: remove the measurement selected in the list
         i = self.pair_list.selected_index
@@ -358,6 +370,7 @@ class ScalePicker(CloudViewer):
         self.draw_measurements()
         self.refresh(f"Removed measurement {i + 1}.")
 
+    # Wrote ourselves
     def save(self):
         if self.scale is None:
             return self.refresh("Add a measurement first.")
@@ -368,6 +381,7 @@ class ScalePicker(CloudViewer):
 
 # ----------------------------------------------------------------------------------------------------
 
+# AI generated
 def main():
     args = parse_args()
     ply_path = os.path.join(args.out_dir, "points.ply")

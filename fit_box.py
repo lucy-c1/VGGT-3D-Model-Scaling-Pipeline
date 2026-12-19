@@ -39,6 +39,7 @@ import numpy as np
 
 # ----------------------------------------------------------------------------------------------------
 
+# AI generated
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("out_dir", help="folder with points_leveled.ply")
@@ -59,6 +60,7 @@ def parse_args():
 
 # ----------------------------------------------------------------------------------------------------
 
+# Wrote ourselves
 def to_grid(pts, cell):
     """Map (N, 3) points to grid (row, col) indices. Returns rows, cols, grid shape, and origin."""
     x0, y0 = pts[:, 0].min(), pts[:, 1].min() # smallest x and y in the cloud, the bottom-left corner of the room
@@ -70,6 +72,7 @@ def to_grid(pts, cell):
     return row, col, shape, (x0, y0)
 
 
+# AI generated
 def disk(radius_cells):
     """Round structuring element for dilation."""
     r = max(int(np.ceil(radius_cells)), 0)
@@ -78,6 +81,7 @@ def disk(radius_cells):
 
 # ----------------------------------------------------------------------------------------------------
 
+# Wrote ourselves except hystersis was written with AI assistance and small hole filling was AI generated
 def build_free_map(pts, cell, box_h, floor_tol, min_obstacle, fill, surround=0.8):
     """Label each cell: free = floor seen AND nothing between min_obstacle and box_h.
 
@@ -128,6 +132,7 @@ def build_free_map(pts, cell, box_h, floor_tol, min_obstacle, fill, surround=0.8
 
 # ----------------------------------------------------------------------------------------------------
 
+# AI generated
 def footprint_kernel(w, d, angle_deg, cell):
     """Binary image of the box footprint (w x d meters) rotated by angle, centered in an odd-size kernel."""
     wc, dc = w / cell, d / cell
@@ -142,7 +147,7 @@ def footprint_kernel(w, d, angle_deg, cell):
     cv2.fillPoly(kernel, [np.round(corners).astype(np.int32)], 1)
     return kernel
 
-
+# AI generated
 def find_placements(free, w, d, cell, angle_step):
     """For each rotation, mark every center cell where the whole footprint is on free cells.
 
@@ -161,6 +166,7 @@ def find_placements(free, w, d, cell, angle_step):
 
 # ----------------------------------------------------------------------------------------------------
 
+# AI generated
 def topdown_colors(pts, rgb, shape, cell, top):
     """Top-down picture: color of the highest point below `top` in each cell, so the ceiling does not hide the room."""
     row, col, _, _ = to_grid(pts, cell)
@@ -170,7 +176,7 @@ def topdown_colors(pts, rgb, shape, cell, top):
     img[row[order], col[order]] = (np.clip(rgb[order], 0, 1) * 255).astype(np.uint8)[:, ::-1]  # RGB->BGR
     return img
 
-
+# AI generated
 def render(base, valid_seen, valid_assumed, assumed, cell, origin, centers=None, scale=3):
     img = base.copy()
     img[assumed] = (255, 225, 190)                     # BGR light blue: floor assumed free
@@ -196,6 +202,7 @@ def render(base, valid_seen, valid_assumed, assumed, cell, origin, centers=None,
 
 # ----------------------------------------------------------------------------------------------------
 
+# AI generated
 def load_level(out_dir):
     """Read the leveled cloud written by make_topdown.py. Returns points, colors, camera positions (or None)."""
     import open3d as o3d                              # imported here so the helpers work without it
@@ -220,7 +227,8 @@ def load_level(out_dir):
     centers = np.load(centers_path) if os.path.exists(centers_path) else None
     return pts, rgb, centers
 
-
+# Wrote some of this, but don't remember what...
+# AI generated
 def main():
     args = parse_args()
     w, d, h = args.box
