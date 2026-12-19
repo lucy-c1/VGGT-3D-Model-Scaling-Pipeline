@@ -36,6 +36,8 @@ from scipy.sparse.csgraph import connected_components # figure out clusters of d
 
 # ----------------------------------------------------------------------------------------------------
 
+# AI Disclosure: AI was used to assist in writing parse_args()
+
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("out_dir", help="folder written by run_vggt.py (contains frames.npz)")
@@ -69,6 +71,9 @@ def detect_sift(img, max_kp):
     sc = np.array([k.response for k in kps], np.float32)
     
     return kp, sc / (sc.max() + 1e-8) # scale down to range [0,1]
+
+# AI Disclosure: AI was used to understand the opencv functions involved in detect_corners():
+# goodFeaturesToTrack(), cornerSubPix(), and cornerMinEigenVal()
 
 # Shi-Tomasi corner detection (Good Features to Track 1994) 
 # returns N keypoints (u,v) pixel coords and N scores for how strong a point response is (higher brightness change in all directions)
@@ -227,6 +232,7 @@ def spread_out(groups, min_dist, top_k):
 
 
 # ----------------------------------------------------------------------------------------------------
+# AI Disclosure: AI was used to write write_keypoints_ply()
 
 # save keypoints of <xyz> to .ply file
 # along with color indicating score
