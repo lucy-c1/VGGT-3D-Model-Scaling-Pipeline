@@ -157,6 +157,7 @@ class TopdownViewer(CloudViewer):
         self.build_panel()
         self.refresh()
 
+    # AI disclosure: This function was written with AI assistance.
     def build_panel(self):
         em = self.add_side_panel()
         self.panel.add_child(gui.Label("1. Pick the floor"))
