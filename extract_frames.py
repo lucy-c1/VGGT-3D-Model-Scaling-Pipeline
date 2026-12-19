@@ -8,6 +8,7 @@ import os
 
 import cv2
 
+# this file was AI generated
 p = argparse.ArgumentParser()
 p.add_argument("video")
 p.add_argument("out_dir")
