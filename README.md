@@ -1,4 +1,4 @@
-# COS429-FinalProject
+# Object Placement from VGGT 3D Reconstructions with Keypoint-Assisted Scaling and Floor Leveling via Interactive GUI
 
 ### Setup
 
